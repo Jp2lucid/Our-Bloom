@@ -1,0 +1,755 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&display=swap');
+
+
+
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip; /* Fallback: overflow-x: hidden; */
+}
+
+
+.logo-image {
+    display: block;
+    width: 85%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 14px;
+
+
+}
+.main {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+.menu {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px 0 64px;
+}
+
+
+.menu-header{
+    text-align: left;
+}
+.category-header{
+    text-align: left;
+    width: 100%;
+    margin: 0;
+}
+.call-to-action {
+    text-align: center;
+}
+
+
+.seasonal-section,
+.services-section {
+    display: grid;
+    grid-template-columns: 230px 70%;
+    gap: 24px;
+    align-items: start;
+    margin: 32px 0;
+}
+
+
+.seasonal-arrangements{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 50%));
+    gap: 24px;
+    width: 100%;
+    align-items: start;
+}
+
+
+.seasonal-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.seasonal-title {
+    min-height: 80px;
+    margin: 0;
+}
+
+
+.seasonal-price {
+    margin: 0;
+}
+
+
+.seasonal-image {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+@media screen and (max-width: 767px) {
+    .seasonal-section,
+    .services-section {
+        grid-template-columns: 1fr;
+    }
+
+
+    .seasonal-arrangements {
+        gap: 16px;
+    }
+
+
+    .seasonal-title {
+        min-height: 60px;
+    }
+}
+
+
+.services {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+
+.service-item {
+    display: grid;
+    grid-template-columns: 50% 240px;
+    align-items: center;
+    gap: 12px 24px;
+    border-radius: 14px;
+}
+
+
+.service-title,
+.service-description {
+    grid-column: 1;
+    margin: 0;
+}
+
+
+.service-description {
+    margin: 0;
+    max-width: 760px;
+}
+
+
+.service-image {
+    grid-column: 2;
+    grid-row:1;
+    display: block;
+    width: 140%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+.main-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 48px auto;
+    gap: 20px;
+}
+
+
+.main-text {
+    width: 100%;
+}
+
+
+.Stuff-list {
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 40%;
+    height: auto;
+    margin: 24px auto 48px;
+    gap: 12px;
+}
+
+
+.Stuff-component {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    min-width: 0;
+    border-radius: 14px;
+}
+.Stuff-image{
+    display: block;
+    width:80%;
+    height: 70%;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+.About-us {
+    display: inline-block;
+    margin: 0 auto;
+}
+
+
+.title-block {
+    width: 90%;
+    max-width: 1200px;
+    margin: 48px auto 24px;
+    text-align: center;
+}
+
+
+.title-heading,
+.title-copy {
+    margin: auto;
+}
+
+
+.title-copy {
+    margin-top: 8px;
+}
+
+
+.about-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.about-layout {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+    margin: 40px 0;
+}
+
+
+.about-heading,
+.about-subheading {
+    margin: 0;
+}
+
+
+.Owner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    min-width: 0;
+}
+
+
+.Owner-Profile {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+
+.Owner-Profile > .Owner-Image,
+.Owner-Text {
+    flex: 1;
+    min-width: 0;
+}
+
+
+.Owner-Image img,
+img.Owner-Image {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+
+
+
+
+
+
+.mini,
+.Big-flower-image img,
+img.Big-flower-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    margin-top: 16px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+.Book-Now button {
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 20px;
+    background: #ffc800;
+    cursor: pointer;
+}
+
+
+@media screen and (max-width: 767px) {
+    .about-layout {
+        gap: 20px;
+        margin: 24px 0;
+    }
+
+
+    .Owner-Profile {
+        gap: 16px;
+    }
+}
+
+
+.logo {
+    font-size: 72px;
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 140%;
+    letter-spacing: -1px;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+   
+}
+.header-image{
+    display: block;
+    width: 85%;
+    height: auto;
+    margin: 0 auto;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+.Carousel {
+    width: 140%;
+    display: flex;
+    justify-content: center;
+}
+.Signup-container {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(92%, 460px);
+    margin: 0 auto;
+    border: 1px solid #eee9df;
+    border-radius: 16px;
+    background: transparent;
+}
+.signup-form {
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+}
+@media screen and (max-width: 767px) {
+    .signup-form {
+    }
+}
+.Signup-container > .heading1 {
+    margin: 0;
+    font-size: 24px;
+}
+.Signup-container > .heading1:first-child {
+    color: #283d2f;
+    font-size: 36px;
+}
+.Sign-in-with-button {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+.Sign-in-with-google {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 48px;
+    border-radius: 10px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.google {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.background-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.Background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+.google img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+.Form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: transparent;
+}
+.inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    border: none;
+    padding:none;
+    background-color: transparent;
+   
+}
+.inputs::focus {
+    outline: none;
+}
+.inputs input:focus {
+    outline: none;
+}
+.inputs input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    border:none;
+    border-bottom:1px solid black;
+    font: inherit;
+    background-color: transparent;
+}
+
+
+@media screen and (max-height: 650px) {
+    .signup-form {
+        align-items: flex-start;
+    }
+}
+
+
+.About-us {
+    font-family: 'Hanuman', sans-serif;
+    display: inline-block;
+    background-color: #FFC800;
+    border-radius: 8px;
+    text-decoration: none;
+    color: black;
+    width: auto;
+    padding: 12px 24px;
+    cursor: pointer;
+}
+.About-us a,
+.About-us a:visited,
+.About-us a:hover,
+.About-us a:active,
+.About-us a:focus {
+    font-family: "Hanuman", serif;
+    text-decoration: none;
+    color: black;
+}
+
+
+.call-to-arms {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+.call-to-arms .blue-image {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+
+.call-to-arms .paragraph1,
+.call-to-arms .heading1 {
+    max-width: 80%;
+    margin: 0;
+}
+
+
+.call-to-arms-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background-color: #ffc800;
+    color: #000;
+    font-family: "Hanuman", sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 12px 24px;
+}
+
+
+
+
+.End {
+    display: flex;
+    justify-content: center;
+    width: 110%;
+}
+
+
+.bottom-image {
+    display: block;
+    width: 90%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+.carousel-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 540px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+
+.heading1 {
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 50px;
+    line-height: 140%;
+    letter-spacing: -1px;
+}
+.heading2 {
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 40px;
+    line-height: 110%;
+    letter-spacing: -1px;
+}
+
+
+.heading3 {
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 30px;
+    line-height: 120%;
+    letter-spacing: -1px;
+}
+
+
+.heading4 {
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 120%;
+    letter-spacing: -1px;
+}
+
+
+
+
+.paragraph1 {
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: -1px;
+}
+@media screen and (min-width: 1200px) {
+    .heading1 {
+        font-size: 40px;
+        line-height: 110%;
+    }
+    .heading2 {
+        font-size: 36px;
+        line-height: 110%;
+    }
+    .heading3 {
+        font-size: 24px;
+        line-height: 120%;
+    }
+    .heading4 {
+        font-size: 20px;
+        line-height: 140%;
+    }
+    .paragraph1 {
+        font-size: 14px;
+        line-height: 140%;
+    }
+    .paragraph2 {
+        font-size: 12px;
+        line-height: 140%;
+    }
+    .header-image {
+        height: 50%;
+        width: 85%;
+    }
+}
+
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+    .heading1 {
+        font-size: 36px;
+        line-height: 110%;
+    }
+    .heading2 {
+        font-size: 32px;
+        line-height: 110%;
+    }
+    .heading3 {
+        font-size: 20px;
+        line-height: 120%;
+    }
+    .heading4 {
+        font-size: 18px;
+        line-height: 140%;
+    }
+    .paragraph1 {
+        font-size: 12px;
+        line-height: 140%;
+    }
+    .header-image {
+        height: 50%;
+        width: 85%;
+    }
+}
+
+
+@media screen and (max-width: 767px) {
+    .heading1 {
+        font-size: 32px;
+        line-height: 110%;
+    }
+    .heading2 {
+        font-size: 28px;
+        line-height: 110%;
+    }
+    .heading3 {
+        font-size: 18px;
+        line-height: 120%;
+    }
+    .heading4 {
+        font-size: 16px;
+        line-height: 140%;
+    }
+    .paragraph1 {
+        font-size: 10px;
+        line-height: 140%;
+    }
+    .header-image {
+        height: 50%;
+        width: 85%;
+    }
+}
+
+
+
+
+
+
+
+
+body {
+    margin: 0;
+    color: #24231f;
+    background: #fffdf9;
+    font-family: "Outfit", sans-serif;
+}
+
+
+.main,
+.menu {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+
+
+.header-image {
+    display: block;
+    height: auto;
+    margin-inline: auto;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+.logo {
+    min-height: 0;
+    margin: 0;
+    color: #283d2f;
+    font-family: "Outfit", sans-serif;
+    line-height: 1.05;
+}
+
+
+.main-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 48px auto;
+}
