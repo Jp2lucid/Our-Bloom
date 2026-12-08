@@ -1,0 +1,165 @@
+.gallery-products {
+  padding-bottom: 100px;
+}
+
+.product-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+
+.product-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.product-name,
+.product-price {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.product-name {
+  color: var(--body);
+  font-size: 20px;
+  letter-spacing: -0.3px;
+  text-transform: uppercase;
+}
+
+.product-name--large {
+  font-size: 30px;
+  letter-spacing: -0.6px;
+}
+
+.product-price {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 15px;
+  letter-spacing: -0.375px;
+}
+
+.product-photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.product-photo img,
+.service-photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.gallery-services {
+  padding-top: 40px;
+}
+
+.service-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.service-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding-top: 30px;
+  border-top: 1px solid var(--divider);
+}
+
+.service-copy {
+  flex: 1;
+  max-width: 500px;
+}
+
+.service-copy h3 {
+  margin: 0 0 24px;
+  color: var(--headline);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.service-copy p {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.425px;
+}
+
+.service-photo {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 488 / 421;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.service-photo--small-radius {
+  border-radius: 15px;
+}
+
+@media (max-width: 1100px) {
+  .product-name--large {
+    font-size: 22px;
+  }
+
+  .service-copy h3 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 900px) {
+  .gallery-products {
+    padding-bottom: 64px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-row {
+    flex-direction: column;
+  }
+
+  .service-copy {
+    max-width: none;
+  }
+
+  .service-photo {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-copy h3 {
+    font-size: 30px;
+  }
+}

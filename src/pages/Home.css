@@ -1,0 +1,274 @@
+.home-header {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  padding-top: 68px;
+}
+
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero {
+  position: relative;
+  height: 570px;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.sticker {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 213px;
+  height: 213px;
+}
+
+.sticker-shape {
+  position: absolute;
+  width: 188px;
+  height: 188px;
+  max-width: none;
+}
+
+.sticker-text {
+  position: relative;
+  z-index: 1;
+  width: 132px;
+  color: #000;
+  text-align: center;
+}
+
+.sticker-text p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.28px;
+  text-transform: uppercase;
+}
+
+.sticker-text .sticker-offer {
+  margin: 6px 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.26px;
+  text-transform: none;
+}
+
+.sticker-text .sticker-special {
+  font-size: 12px;
+  letter-spacing: 0.23px;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 120px 24px;
+  text-align: center;
+}
+
+.who-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 740px;
+}
+
+.carousel {
+  padding-bottom: 90px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.carousel-track img {
+  width: 300px;
+  height: 300px;
+  max-width: none;
+  flex: 0 0 300px;
+  object-fit: cover;
+  border-radius: 30px;
+}
+
+.what-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.what-intro h2 {
+  margin: 0;
+  color: var(--headline);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.what-intro p {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.425px;
+}
+
+.divider {
+  display: block;
+  width: 100%;
+  height: 1px;
+  max-width: none;
+}
+
+.home-services {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin: 0;
+  padding: 100px 0;
+  list-style: none;
+}
+
+.home-service {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+  text-align: center;
+}
+
+.home-service-number,
+.home-service-copy h3 {
+  margin: 0;
+  color: var(--headline);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.home-service-frame {
+  position: relative;
+  width: 145px;
+  height: 145px;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.home-service-frame--rounder {
+  border-radius: 15px;
+}
+
+.home-service-frame img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.home-service-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.home-service-copy p {
+  max-width: 540px;
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.4px;
+}
+
+.banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 752;
+  object-fit: cover;
+  border-radius: 30px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: 420px;
+  }
+
+  .what-intro h2,
+  .home-service-number,
+  .home-service-copy h3 {
+    font-size: 36px;
+  }
+
+  .home-service {
+    gap: 36px;
+  }
+
+  .home-services {
+    padding: 64px 0;
+  }
+
+  .who {
+    padding: 72px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-header {
+    gap: 28px;
+    padding-top: 28px;
+  }
+
+  .hero {
+    height: 280px;
+  }
+
+  .sticker {
+    transform: scale(0.7);
+    transform-origin: bottom left;
+  }
+
+  .carousel-track img {
+    width: 220px;
+    height: 220px;
+    flex-basis: 220px;
+  }
+
+  .what-intro {
+    gap: 24px;
+  }
+
+  .what-intro h2,
+  .home-service-number,
+  .home-service-copy h3 {
+    font-size: 30px;
+  }
+}

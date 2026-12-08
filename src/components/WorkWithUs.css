@@ -1,0 +1,30 @@
+.work {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 200px 24px;
+  text-align: center;
+}
+
+.work-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 740px;
+}
+
+.work--compact {
+  padding: 150px 24px;
+}
+
+.work--compact .work-copy {
+  max-width: 400px;
+}
+
+@media (max-width: 720px) {
+  .work,
+  .work--compact {
+    padding: 72px 20px;
+  }
+}
