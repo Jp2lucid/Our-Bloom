@@ -49,7 +49,7 @@ src/supabaseClient.js   The one Supabase client.
 src/services/auth.js    Account functions. Finish the TODOs here.
 src/context/AuthContext.jsx  Shares the signed-in user. Finish the TODOs here.
 src/index.css           Shared colors, type, and layout.
-src/formChecks.js       An optional stricter email check. The forms only require "@".
+src/utils/formChecks.js  An optional stricter email check. The forms only require "@".
 src/data/arrangements.js  Gallery products (name, price, image).
 src/assets/             Photos and icons from the design.
 src/components/         Pieces used on more than one page.
@@ -64,10 +64,23 @@ src/components/         Pieces used on more than one page.
 src/pages/              One file per screen.
   Home.jsx  About.jsx  Gallery.jsx  NotFound.jsx
   Signup.jsx  Login.jsx  ForgotPassword.jsx  ResetPassword.jsx  Account.jsx
-screenshots/            Desktop pictures of the original six design pages.
+docs/screenshots/       Desktop pictures of the original six design pages.
 ```
 
 Each page component has a matching `.css` file. The account forms share `src/pages/auth.css`.
+
+## Project layout
+
+- `src/pages` — one file per page
+- `src/components` — reusable pieces like the nav and footer
+- `src/services` — talks to Supabase
+- `src/context` — shares who is logged in
+- `src/assets` — images
+- `src/data` — the gallery list (name, price, and photo)
+- `src/utils` — small helpers, such as the email check
+- `public` — files the site serves as-is, like the favicon
+- `docs` — screenshots of the design
+- `old-work` — your earlier starter project, kept for class
 
 ## React ideas in this project
 
