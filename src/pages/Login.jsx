@@ -41,7 +41,7 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout showNav>
       <h1 className="auth-title">Log in</h1>
 
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
