@@ -60,7 +60,7 @@ export default function Signup() {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout showNav>
       <h1 className="auth-title">Sign up now</h1>
       <p className="auth-subtitle">Create a free account</p>
 

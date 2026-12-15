@@ -9,6 +9,15 @@
   background: var(--white);
 }
 
+/* The navbar is 82px tall. Shrink this area so the page still fills the screen. */
+.auth-page--with-nav {
+  min-height: calc(100vh - 82px);
+}
+
+.auth-page--with-nav .auth-card {
+  min-height: min(882px, calc(100vh - 82px - 96px));
+}
+
 .auth-card {
   position: relative;
   z-index: 1;

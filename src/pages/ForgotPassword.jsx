@@ -35,7 +35,7 @@ export default function ForgotPassword() {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout showNav>
       <h1 className="auth-title">Forgot password?</h1>
       <p className="auth-subtitle">
         Enter the email address you’d like your reset link sent to.
