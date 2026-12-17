@@ -14,11 +14,20 @@ export async function logIn(email, password) {
 }
 
 export async function sendPasswordReset(email) {
-  // TODO: call supabase.auth.resetPasswordForEmail with { redirectTo: window.location.origin + '/reset-password' } and return { data, error }
+  // Email a reset link. redirectTo is the page that link should open.
+  // window.location.origin is this site's address, like http://localhost:5173.
+  const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + "/reset-password",
+  });
+  return { data, error };
 }
 
 export async function updatePassword(newPassword) {
-  // TODO: call supabase.auth.updateUser({ password: newPassword }) and return { data, error }
+  // The reset link signs the person in for a moment, so this can set a new password.
+  const { data, error } = await supabase.auth.updateUser({
+    password: newPassword,
+  });
+  return { data, error };
 }
 
 export async function logOut() {

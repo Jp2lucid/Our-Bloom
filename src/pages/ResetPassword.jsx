@@ -2,19 +2,48 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../components/AuthLayout.jsx";
 import PasswordField from "../components/PasswordField.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
 import { updatePassword } from "../services/auth.js";
+import { supabase } from "../supabaseClient.js";
 import "./auth.css";
 
 export default function ResetPassword() {
   const navigate = useNavigate();
-  const { user, loading } = useAuth();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [fieldError, setFieldError] = useState("");
   const [formError, setFormError] = useState("");
   const [updated, setUpdated] = useState(false);
   const [busy, setBusy] = useState(false);
+  // checking: still reading the link. canReset: the link signed them in.
+  const [checking, setChecking] = useState(true);
+  const [canReset, setCanReset] = useState(false);
+
+  useEffect(() => {
+    let ignore = false;
+
+    // The email link puts a one-time session in the address bar.
+    // Supabase reads it and sends PASSWORD_RECOVERY when the link is good.
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (ignore) return;
+      if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && session)) {
+        setCanReset(true);
+        setChecking(false);
+      }
+    });
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (ignore) return;
+      if (data.session) setCanReset(true);
+      setChecking(false);
+    });
+
+    return () => {
+      ignore = true;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   // After a successful update, wait about 2 seconds, then go to log in.
   useEffect(() => {
@@ -28,8 +57,8 @@ export default function ResetPassword() {
     setFieldError("");
     setFormError("");
 
-    if (password.length < 8) {
-      setFieldError("Password must be at least 8 characters");
+    if (password.length < 6) {
+      setFieldError("Password must be at least 6 characters");
       return;
     }
     if (password !== confirm) {
@@ -39,7 +68,6 @@ export default function ResetPassword() {
 
     setBusy(true);
     try {
-      // updatePassword is still a TODO, so it may return nothing.
       const result = await updatePassword(password);
       const error = result?.error;
       if (error) {
@@ -54,7 +82,7 @@ export default function ResetPassword() {
     }
   }
 
-  if (loading) {
+  if (checking) {
     return (
       <AuthLayout>
         <p className="auth-status">Loading…</p>
@@ -62,8 +90,7 @@ export default function ResetPassword() {
     );
   }
 
-  // The reset email signs the person in for a moment. No user means the link is bad.
-  if (!user) {
+  if (!canReset) {
     return (
       <AuthLayout>
         <h1 className="auth-title">Reset password</h1>
