@@ -77,6 +77,35 @@
   filter: brightness(0.97);
 }
 
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  height: 44px;
+  border-radius: 56px;
+  background: var(--yellow);
+}
+
+.qty-stepper button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.qty-stepper span {
+  min-width: 1.5rem;
+  color: #000;
+  font-weight: 700;
+  text-align: center;
+}
+
 .product-photo img,
 .service-photo img {
   width: 100%;
@@ -174,6 +203,15 @@
 @media (max-width: 640px) {
   .product-grid {
     grid-template-columns: 1fr;
+  }
+
+  .add-to-cart,
+  .qty-stepper {
+    width: 100%;
+  }
+
+  .qty-stepper span {
+    flex: 1;
   }
 
   .service-copy h3 {
