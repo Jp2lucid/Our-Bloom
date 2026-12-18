@@ -10,7 +10,12 @@ export async function signUp(fullName, email, password) {
 }
 
 export async function logIn(email, password) {
-  // TODO: call supabase.auth.signInWithPassword and return { data, error }
+  // Ask Supabase to check the email and password and sign the person in.
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+  return { data, error };
 }
 
 export async function sendPasswordReset(email) {
@@ -31,5 +36,7 @@ export async function updatePassword(newPassword) {
 }
 
 export async function logOut() {
-  // TODO: call supabase.auth.signOut and return { data, error }
+  // Ask Supabase to sign the person out.
+  const { error } = await supabase.auth.signOut();
+  return { data: null, error };
 }
