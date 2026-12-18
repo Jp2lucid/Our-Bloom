@@ -6,6 +6,18 @@ import { updatePassword } from "../services/auth.js";
 import { supabase } from "../supabaseClient.js";
 import "./auth.css";
 
+// This page does not use the full site menu. These two links sit where that bar would be.
+function ResetBar() {
+  return (
+    <header className="reset-bar">
+      <div className="reset-bar-inner">
+        <Link to="/">Home</Link>
+        <Link to="/login">Back to log in</Link>
+      </div>
+    </header>
+  );
+}
+
 export default function ResetPassword() {
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
@@ -82,16 +94,15 @@ export default function ResetPassword() {
     }
   }
 
+  let page;
   if (checking) {
-    return (
+    page = (
       <AuthLayout>
         <p className="auth-status">Loading…</p>
       </AuthLayout>
     );
-  }
-
-  if (!canReset) {
-    return (
+  } else if (!canReset) {
+    page = (
       <AuthLayout>
         <h1 className="auth-title">Reset password</h1>
         <p className="auth-status">This link is invalid or has expired</p>
@@ -100,37 +111,44 @@ export default function ResetPassword() {
         </Link>
       </AuthLayout>
     );
+  } else {
+    page = (
+      <AuthLayout>
+        <h1 className="auth-title">Reset password</h1>
+        <p className="auth-subtitle">Choose a new password.</p>
+
+        <form className="auth-form" onSubmit={handleSubmit} noValidate>
+          <PasswordField
+            id="new-password"
+            label="New password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+          <PasswordField
+            id="confirm-password"
+            label="Confirm new password"
+            autoComplete="new-password"
+            value={confirm}
+            onChange={(event) => setConfirm(event.target.value)}
+          />
+
+          {fieldError ? <p className="field-error">{fieldError}</p> : null}
+          {formError ? <p className="field-error">{formError}</p> : null}
+          {updated ? <p className="form-success">Password updated</p> : null}
+
+          <button className="auth-submit" type="submit" disabled={busy || updated}>
+            {busy ? "Updating…" : "Update password"}
+          </button>
+        </form>
+      </AuthLayout>
+    );
   }
 
   return (
-    <AuthLayout>
-      <h1 className="auth-title">Reset password</h1>
-      <p className="auth-subtitle">Choose a new password.</p>
-
-      <form className="auth-form" onSubmit={handleSubmit} noValidate>
-        <PasswordField
-          id="new-password"
-          label="New password"
-          autoComplete="new-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
-        <PasswordField
-          id="confirm-password"
-          label="Confirm new password"
-          autoComplete="new-password"
-          value={confirm}
-          onChange={(event) => setConfirm(event.target.value)}
-        />
-
-        {fieldError ? <p className="field-error">{fieldError}</p> : null}
-        {formError ? <p className="field-error">{formError}</p> : null}
-        {updated ? <p className="form-success">Password updated</p> : null}
-
-        <button className="auth-submit" type="submit" disabled={busy || updated}>
-          {busy ? "Updating…" : "Update password"}
-        </button>
-      </form>
-    </AuthLayout>
+    <div className="reset-screen">
+      <ResetBar />
+      {page}
+    </div>
   );
 }

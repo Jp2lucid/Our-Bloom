@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useCart } from "../context/CartContext.jsx";
 import { logOut } from "../services/auth.js";
 import "./Nav.css";
 
 // The same bar on Home, About, Gallery, and Account.
 export default function Nav() {
   const { user } = useAuth();
+  const { count } = useCart();
   const navigate = useNavigate();
   // useState stores a value that can change, then re-draws this component.
   // `menuOpen` is true while the small-screen menu is showing.
@@ -49,6 +51,10 @@ export default function Nav() {
           <a href="#contact" onClick={closeMenu}>
             Contact
           </a>
+          {/* count is how many bunches are in the cart. */}
+          <NavLink to="/cart" onClick={closeMenu}>
+            Cart ({count})
+          </NavLink>
           {user ? (
             <>
               <NavLink to="/account" onClick={closeMenu}>

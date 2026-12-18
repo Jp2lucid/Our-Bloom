@@ -1,3 +1,52 @@
+/* Same height and type as the site navbar, with only two links. */
+.reset-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 82px;
+  background: var(--white);
+  border-bottom: 1px solid var(--divider);
+}
+
+.reset-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1200px, calc(100% - 80px));
+  height: 100%;
+  margin: 0 auto;
+}
+
+.reset-bar a {
+  color: var(--body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.28px;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.reset-bar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The bar takes the navbar's 82px, so the card still fills the rest of the screen. */
+.reset-screen .auth-page {
+  min-height: calc(100vh - 82px);
+}
+
+.reset-screen .auth-card {
+  min-height: min(882px, calc(100vh - 82px - 96px));
+}
+
+@media (max-width: 860px) {
+  .reset-bar-inner {
+    width: calc(100% - 32px);
+  }
+}
+
 .auth-title {
   margin: 0 0 8px;
   font-family: "Caprasimo", serif;

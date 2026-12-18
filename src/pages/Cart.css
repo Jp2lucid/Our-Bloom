@@ -1,0 +1,141 @@
+.cart-page {
+  padding-bottom: 80px;
+}
+
+.cart-empty,
+.cart-thanks {
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.cart-empty a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cart-empty a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cart-thanks {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.cart-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.cart-row img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.cart-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-name {
+  margin: 0;
+  color: var(--headline);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  text-transform: uppercase;
+}
+
+.cart-each {
+  margin: 4px 0 10px;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 15px;
+}
+
+.cart-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 16px;
+}
+
+.cart-qty button,
+.cart-remove {
+  border: 0;
+  background: transparent;
+  color: var(--body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-qty button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--divider);
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.cart-remove {
+  font-size: 14px;
+  letter-spacing: 0.28px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cart-line-total {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cart-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--divider);
+}
+
+.cart-summary p {
+  margin: 0;
+  font-size: 20px;
+}
+
+.cart-checkout {
+  width: auto;
+  padding: 0 28px;
+  font-size: 22px;
+}
+
+@media (max-width: 640px) {
+  .cart-row {
+    flex-wrap: wrap;
+  }
+
+  .cart-line-total {
+    width: 100%;
+    padding-left: 116px;
+  }
+
+  .cart-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
