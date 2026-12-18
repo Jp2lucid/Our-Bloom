@@ -1,5 +1,6 @@
 import SiteLayout from "../components/SiteLayout.jsx";
 import WorkWithUs from "../components/WorkWithUs.jsx";
+import { useCart } from "../context/CartContext.jsx";
 import { arrangements } from "../data/arrangements.js";
 import installations from "../assets/gallery-services-floral-installations.webp";
 import nativePlants from "../assets/services-native-plant-arrangements.webp";
@@ -32,6 +33,8 @@ const services = [
 ];
 
 export default function Gallery() {
+  const { add } = useCart();
+
   return (
     <SiteLayout>
       <div className="shell">
@@ -54,6 +57,10 @@ export default function Gallery() {
                   <img src={item.image} alt={item.alt} />
                   {item.overlay ? <span className="photo-shade" /> : null}
                 </div>
+                {/* add() saves this flower in the cart. Clicking again adds one more. */}
+                <button className="add-to-cart" type="button" onClick={() => add(item)}>
+                  Add to cart
+                </button>
               </li>
             ))}
           </ul>
