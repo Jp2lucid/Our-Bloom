@@ -1,8 +1,11 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import SiteLayout from "../components/SiteLayout.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import "./Cart.css";
+
+// The recap page reads this saved order if someone refreshes or comes back later.
+export const ORDER_KEY = "our-blooms-last-order";
 
 // Show 55 as $55.00 so the total is easy to read.
 function dollars(amount) {
@@ -10,25 +13,37 @@ function dollars(amount) {
 }
 
 export default function Cart() {
-  const { items, increase, decrease, remove, clear, total } = useCart();
-  const [thanks, setThanks] = useState(false);
+  const { items, increase, decrease, remove, clear, count, total } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   function checkout() {
-    // This class project does not take a real payment. We only say thanks.
+    // Copy the cart before we empty it, so the recap still knows what was ordered.
+    const now = new Date();
+    const order = {
+      orderNumber: "OB-" + now.getTime(),
+      placedAt: now.toISOString(),
+      email: user?.email || "",
+      items: items.map((item) => ({
+        image: item.image,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        lineTotal: item.price * item.quantity,
+      })),
+      itemCount: count,
+      total,
+    };
+    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
     clear();
-    setThanks(true);
+    // state carries the same order, so the next page can show it right away.
+    navigate("/order-recap", { state: { order } });
   }
 
   return (
     <SiteLayout>
       <div className="shell cart-page">
         <h1 className="page-title">Cart</h1>
-
-        {thanks ? (
-          <p className="cart-thanks">
-            Thanks! This is a class project, so no payment was taken.
-          </p>
-        ) : null}
 
         {items.length === 0 ? (
           <p className="cart-empty">

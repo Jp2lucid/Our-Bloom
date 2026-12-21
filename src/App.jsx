@@ -11,6 +11,7 @@ import ForgotPassword from "./pages/ForgotPassword.jsx";
 import ResetPassword from "./pages/ResetPassword.jsx";
 import Account from "./pages/Account.jsx";
 import Cart from "./pages/Cart.jsx";
+import OrderRecap from "./pages/OrderRecap.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 // Routing: each URL shows one page component.
@@ -28,6 +29,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/order-recap" element={<OrderRecap />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
