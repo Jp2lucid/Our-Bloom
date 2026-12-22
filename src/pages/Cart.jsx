@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import SiteLayout from "../components/SiteLayout.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
+import { saveOrderForUser } from "../services/orders.js";
 import "./Cart.css";
 
 // The recap page reads this saved order if someone refreshes or comes back later.
@@ -16,8 +18,9 @@ export default function Cart() {
   const { items, increase, decrease, remove, clear, count, total } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [saving, setSaving] = useState(false);
 
-  function checkout() {
+  async function checkout() {
     // Copy the cart before we empty it, so the recap still knows what was ordered.
     const now = new Date();
     const order = {
@@ -35,6 +38,18 @@ export default function Cart() {
       total,
     };
     localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+
+    // A signed-in shopper also gets this order on their account.
+    if (user) {
+      setSaving(true);
+      try {
+        await saveOrderForUser(user, order);
+      } catch {
+        // The recap still works from the saved copy if the account save fails.
+      }
+      setSaving(false);
+    }
+
     clear();
     // state carries the same order, so the next page can show it right away.
     navigate("/order-recap", { state: { order } });
@@ -80,8 +95,13 @@ export default function Cart() {
               <p>
                 Subtotal <strong>{dollars(total)}</strong>
               </p>
-              <button className="pill-button cart-checkout" type="button" onClick={checkout}>
-                Checkout
+              <button
+                className="pill-button cart-checkout"
+                type="button"
+                onClick={checkout}
+                disabled={saving}
+              >
+                {saving ? "Saving…" : "Checkout"}
               </button>
             </div>
           </>

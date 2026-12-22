@@ -18,6 +18,16 @@
   min-height: min(882px, calc(100vh - 82px - 96px));
 }
 
+/* Account order history can be taller than the card, so let the page scroll. */
+.auth-page--roomy {
+  overflow: visible;
+  align-items: flex-start;
+}
+
+.auth-page--roomy .auth-card {
+  min-height: 0;
+}
+
 .auth-card {
   position: relative;
   z-index: 1;

@@ -22,6 +22,12 @@
   font-weight: 700;
 }
 
+.recap-login-note {
+  margin: -16px 0 28px;
+  color: var(--caption);
+  font-size: 15px;
+}
+
 .recap-empty a,
 .recap-home {
   color: var(--blue);

@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import SiteLayout from "../components/SiteLayout.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { ORDER_KEY } from "./Cart.jsx";
 import "./OrderRecap.css";
 
@@ -20,6 +21,7 @@ function readOrder(fromNavigation) {
 
 export default function OrderRecap() {
   const location = useLocation();
+  const { user } = useAuth();
   const order = readOrder(location.state?.order);
 
   return (
@@ -37,6 +39,11 @@ export default function OrderRecap() {
             <p className="recap-note">
               This is a class project, so no payment was taken.
             </p>
+            {!user ? (
+              <p className="recap-login-note">
+                Log in to save orders to your account.
+              </p>
+            ) : null}
 
             <dl className="recap-meta">
               <div>
