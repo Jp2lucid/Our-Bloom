@@ -1,27 +1,19 @@
 import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
-import { logOut } from "../services/auth.js";
 import "./Nav.css";
 
 // The same bar on Home, About, Gallery, and Account.
 export default function Nav() {
   const { user } = useAuth();
   const { count } = useCart();
-  const navigate = useNavigate();
   // useState stores a value that can change, then re-draws this component.
   // `menuOpen` is true while the small-screen menu is showing.
   const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
     setMenuOpen(false);
-  }
-
-  async function handleLogOut() {
-    closeMenu();
-    await logOut();
-    navigate("/login");
   }
 
   return (
@@ -74,14 +66,9 @@ export default function Nav() {
             {count > 0 ? <span className="nav-cart-badge">{count}</span> : null}
           </NavLink>
           {user ? (
-            <>
-              <NavLink to="/account" onClick={closeMenu}>
-                Account
-              </NavLink>
-              <button type="button" onClick={handleLogOut}>
-                Log out
-              </button>
-            </>
+            <NavLink to="/account" onClick={closeMenu}>
+              Account
+            </NavLink>
           ) : (
             <>
               <NavLink to="/login" onClick={closeMenu}>
