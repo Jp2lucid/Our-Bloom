@@ -1,0 +1,182 @@
+.recap-page {
+  padding-bottom: 80px;
+}
+
+.recap-thanks {
+  margin: 0 0 8px;
+  color: var(--headline);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.recap-note,
+.recap-empty {
+  margin: 0 0 28px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.recap-note {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.recap-login-note {
+  margin: -16px 0 28px;
+  color: var(--caption);
+  font-size: 15px;
+}
+
+.recap-empty a,
+.recap-home {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.recap-empty a:hover,
+.recap-home:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.recap-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 28px;
+}
+
+.recap-meta dt {
+  margin: 0 0 4px;
+  color: var(--caption);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.28px;
+  text-transform: uppercase;
+}
+
+.recap-meta dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.recap-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recap-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.recap-row img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.recap-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recap-name {
+  margin: 0;
+  color: var(--headline);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-transform: uppercase;
+}
+
+.recap-detail {
+  margin: 4px 0 0;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 15px;
+}
+
+.recap-line {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.recap-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+
+.recap-total p {
+  margin: 0;
+  font-size: 20px;
+}
+
+.recap-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+/* Wider than the default pill so "Continue shopping" stays on one line. */
+.recap-actions .pill-button.recap-shop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  height: 52px;
+  padding: 0 28px;
+  font-size: 22px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .recap-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .recap-row {
+    flex-wrap: wrap;
+  }
+
+  .recap-line {
+    width: 100%;
+    padding-left: 108px;
+  }
+
+  .recap-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 390px) {
+  .recap-thanks {
+    font-size: 24px;
+  }
+
+  .recap-row img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .recap-line {
+    padding-left: 92px;
+  }
+}

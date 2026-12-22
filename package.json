@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:start": "(sudo iptables-legacy -C FORWARD -i br-+ -j ACCEPT 2>/dev/null || (sudo iptables-legacy -I FORWARD -i br-+ -j ACCEPT && sudo iptables-legacy -I FORWARD -o br-+ -j ACCEPT)) && supabase start",
+    "db:stop": "supabase stop"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -16,6 +18,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "supabase": "^3.5.0",
     "vite": "^6.0.7"
   }
 }

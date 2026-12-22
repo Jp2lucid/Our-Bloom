@@ -54,6 +54,50 @@
   text-underline-offset: 4px;
 }
 
+.nav-links a.nav-cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  text-decoration: none;
+}
+
+.nav-cart svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.nav-links a.nav-cart:hover,
+.nav-links a.nav-cart.active {
+  text-decoration: none;
+}
+
+.nav-links a.nav-cart.active svg {
+  stroke: var(--headline);
+}
+
+.nav-cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+}
+
 .nav-toggle {
   display: none;
   border: 0;

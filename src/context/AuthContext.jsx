@@ -11,14 +11,24 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // TODO 1: call supabase.auth.getSession() and set user from session, then set loading false.
-    // TODO 2: subscribe with supabase.auth.onAuthStateChange((event, session) => ...) to update user.
-    // TODO 3: return a cleanup that unsubscribes.
+    // Step 1: when the site opens, ask Supabase if someone is already signed in.
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
+      setLoading(false);
+    });
 
-    // Remove once you finish step 1. This keeps pages from waiting forever.
-    setLoading(false);
+    // Step 2: whenever someone logs in or out, update who is signed in.
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    // Step 3: stop listening when this is no longer needed.
+    return () => {
+      subscription.unsubscribe();
+    };
   }, []);
-
   // supabase is imported for the TODOs above. This line only marks it as used
   // until you call it in step 1.
   void supabase;
